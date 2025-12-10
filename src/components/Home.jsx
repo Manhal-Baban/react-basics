@@ -6,7 +6,8 @@ import Counter from "../components/Counter";
 import Form from "../components/Form";
 import Button from "@mui/material/Button";
 import DeleteIcon from "@mui/icons-material/Delete";
-import EmployeesTable from "./EmployeesTable";
+import TextWithCounter from "./TextWithCounter.jsx";
+import ToggleButton from "./ToggleButton.jsx";
 
 function Home() {
   // const { count, setCount } = useCounter();
@@ -76,18 +77,22 @@ function Home() {
   }
 
   return (
-    <div className="app">
-      <Button
-        variant="contained"
-        color="secondary"
-        sx={{ padding: "20px" }}
-        startIcon={<DeleteIcon />}
-      >
-        Click Me I'm From MUI!
-      </Button>
-      <main className="main-content">
+    <>
+      <div className="container">
+        <Button
+          variant="contained"
+          color="secondary"
+          sx={{ padding: "20px" }}
+          startIcon={<DeleteIcon />}
+        >
+          {" "}
+          Click Me I'm From MUI!
+        </Button>
+
         {employees.map((employee) => {
           console.log(employee);
+          let age = employee.age;
+          age = age + 100;
 
           return (
             <Card
@@ -98,15 +103,17 @@ function Home() {
             />
           );
         })}
+
         <Counter count={count} setCount={setCount} />
         <Form
           formData={formData}
           setFormData={setFormData}
           handleClick={handleClick}
         />
-        <EmployeesTable />
-      </main>
-    </div>
+      </div>
+      <ToggleButton />
+      <TextWithCounter />
+    </>
   );
 }
 
